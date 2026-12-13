@@ -1,0 +1,52 @@
+PixForge 1.0 RC2 — Third-party notices
+
+The root MIT licence applies to the original PixForge code, project-authored
+documentation and release demo artwork. Dependencies, model weights and their
+notices retain their respective licences and copyright holders. No dependency
+binaries or model weights are in the Git source tree.
+
+Source runtime dependencies
+---------------------------
+CPython 3.14 — Python Software Foundation License and bundled component notices
+  https://docs.python.org/3.14/license.html
+PySide6 Essentials and Shiboken6 6.11.2 — Qt for Python licensing terms
+  https://doc.qt.io/qtforpython-6/licenses.html
+Qt libraries — applicable Qt module and third-party terms
+  https://doc.qt.io/qt-6/licenses-used-in-qt.html
+NumPy 2.4.4 — BSD-3-Clause and bundled component notices
+  https://github.com/numpy/numpy/blob/v2.4.4/LICENSE.txt
+Pillow 12.2.0 — HPND and bundled component notices
+  https://github.com/python-pillow/Pillow/blob/12.2.0/LICENSE
+psutil 7.2.2 — BSD-3-Clause
+  https://github.com/giampaolo/psutil/blob/release-7.2.2/LICENSE
+ONNX Runtime DirectML 1.24.4 — MIT and Microsoft/third-party component notices
+  https://github.com/microsoft/onnxruntime/blob/v1.24.4/LICENSE
+  https://github.com/microsoft/onnxruntime/blob/v1.24.4/ThirdPartyNotices.txt
+opencv-python-headless 4.13.0.92 — MIT packaging, Apache-2.0 OpenCV and wheel notices
+  https://github.com/opencv/opencv-python/blob/4.13.0.92/LICENSE.txt
+The resolved wheels carry notices for transitive dependencies such as flatbuffers,
+protobuf, packaging, mpmath and SymPy. Keep the upstream notices with each wheel.
+
+Optional components
+-------------------
+PyTorch (BSD-style), Spandrel (MIT), ONNX Runtime GPU (MIT), NVIDIA CUDA
+components (applicable NVIDIA terms), Tesseract/tesserocr and language data
+(applicable upstream Apache-2.0 and wheel notices), and ComfyUI (GPL-3.0) are
+configured separately. Consult the resolved package's full terms and notices.
+  https://github.com/pytorch/pytorch/blob/main/LICENSE
+  https://github.com/chaiNNer-org/spandrel/blob/main/LICENSE
+  https://docs.nvidia.com/cuda/eula/index.html
+  https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE
+  https://github.com/tesseract-ocr/tessdata_fast/blob/main/LICENSE
+  https://github.com/sirfz/tesserocr/blob/master/LICENSE
+  https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE
+
+Model packs
+-----------
+Each published .pixmodels archive includes MODELS.txt, model authors, ONNX
+conversion credits, exact weight URLs, SHA-256 digests and applicable full
+licence texts. Source-tree model notices are preserved under licenses/.
+See release/Model-Katalogu-ve-Lisanslar.md for the full optional catalogue and
+release/RC2-Agirlik-Lisans-Denetimi.md for the file-specific redistribution review.
+Optional model availability does not grant redistribution rights. SDXL Lightning
+weights are separately licensed and are absent from these model packs.

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>PixForge 0.4 • Görüntü kalitesi ve doğrulama</title>
+<style>
+:root{color-scheme:dark;--bg:#11151c;--ink:#eef3fa;--muted:#acb9ce;--rule:#323d50;--hot:#ffa36f;--panel:#1a202b}
+*{box-sizing:border-box}html{scroll-padding:32px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.56 'Segoe UI',system-ui,sans-serif}
+main,nav{width:min(1150px,93vw);margin:auto}nav{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--rule);font-size:14px}
+nav strong{font-size:21px;margin-right:auto}a{color:var(--hot);text-underline-offset:4px}nav a{text-decoration:none;color:#ced8e6}
+h1,h2,h3{line-height:1.16;letter-spacing:-.028em}h1{font-size:clamp(29px,4.2vw,54px);margin:38px 0 16px}h2{font-size:clamp(25px,3vw,35px);margin:0 0 16px}h3{font-size:21px;margin:24px 0 14px}
+p{max-width:91ch;margin:12px 0 18px;color:#c2cddd}strong,th{color:var(--ink)}section{padding:38px 0;border-top:1px solid var(--rule)}header{padding-bottom:25px}
+select,button,.save{border:1px solid #455469;background:var(--panel);color:var(--ink);border-radius:6px;font:inherit;padding:10px 14px;max-width:100%;cursor:pointer;text-decoration:none}button:hover,select:hover,.save:hover,a:hover{color:var(--hot)}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.flex{display:flex;align-items:end;gap:13px;flex-wrap:wrap;margin:18px 0}
+label,figcaption,small{font-size:14px;color:var(--muted)}label{display:grid;gap:6px}select{font-size:15px}
+figure{margin:0;min-width:0}img{max-width:100%;display:block;cursor:zoom-in;object-fit:contain;background:#0b0e13}
+figcaption{padding:10px 0 16px}figure img{width:100%;max-height:550px}input[type=range]{width:100%;accent-color:var(--hot);min-height:26px;cursor:ew-resize}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.third{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#split{position:relative;overflow:hidden;margin:auto;width:min(100%,800px);background:#0b0e13}#split img{width:100%;image-rendering:pixelated}#split #a{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}#line{position:absolute;inset:0 auto 0 50%;width:2px;background:var(--hot);pointer-events:none}
+#drag{display:block;max-width:800px;margin:12px auto}.sides{display:flex;justify-content:space-between;gap:12px;color:#edc2a7;font-size:14px}
+.scroll{max-height:460px;overflow:auto;padding:12px 14px;background:var(--panel);border-radius:8px;margin:15px 0}table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap;text-align:right}
+th,td{padding:12px 14px;border-bottom:1px solid var(--rule)}th{position:sticky;top:-12px;background:var(--panel)}tr:hover td{background:#242e3c}td:first-child,th:first-child{text-align:left}
+#detail{border:0;padding:16px;width:96vw;max-width:96vw;background:#121720;color:var(--ink)}#detail::backdrop{background:#05070ace}#large{max-width:none;margin:auto;cursor:zoom-out}#detail div{overflow:auto;max-height:78vh;margin-top:16px}#detail button{margin-right:14px}
+summary{cursor:pointer;padding:14px 0}li{margin:9px 0;color:#ccd5e2}#gallery img{height:170px}#gallery figcaption{overflow-wrap:anywhere}canvas{width:100%;image-rendering:pixelated}footer{padding:30px 0 60px;color:var(--muted)}
+@media(max-width:680px){.third,.pair{grid-template-columns:1fr}nav strong{width:100%}nav{gap:12px}body{font-size:15px}.flex label{flex:1 1 128px}.scroll{padding:12px}section{padding:28px 0}}
+</style></head>
+<body>
+<nav><strong><svg width="24" height="23" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff854a" d="M2 3h13l7 7H9v11H2Z"/><path fill="#ffb871" d="M11 12h11l-6 6h-5Z"/></svg> PixForge 0.4</strong>
+<a href="#compare">Büyütme</a><a href="#mask">Seçim</a><a href="#light">Işık</a><a href="#gen">Üretim</a><a href="#test">Performans</a><a href="#all">Arşiv</a></nav>
+<main><header>
+<h1>Görüntü kalitesi ve doğrulama</h1>
+<p>13 Aralık 2026 · Windows x64 · RTX 4060 Laptop GPU, 8 GB · 32 GB RAM</p>
+<p>Yedi türde 14 referansı iki ölçekte sınadık. Ortak 28 girdide en yüksek ortalama SSIM değerini <strong>SwinIR-S</strong>, en düşük ortalama LPIPS değerini <strong>RealPLKSR</strong> verdi. Yazı ve çizimlerde sonucu seçmeden önce harfleri, gözleri ve kenarları büyüterek inceleyin.</p>
+<div class="pair"><figure><img src="images/character.png" data-im="character" alt="Fantastik karakter, kaynak"><figcaption>Kaynak · 768 × 640</figcaption></figure><figure><img src="images/light-5.png" data-im="light-5" alt="Sağdan ışık"><figcaption>PIXLRelight · sağdan soğuk ışık, %65 karışım</figcaption></figure></div>
+<p>0.3’teki yaklaşık seçimlerin yanına SAM 2 ve SegFormer, derinlik simülasyonunun yanına öğrenilmiş ışık aktarımı geldi. Katmanlar yeniden düzenlenebiliyor. 0.3’teki 111 büyütme deneyi bu raporun sayılarına dahil edilmedi. 0.4’te eski ve yeni modeller aynı girdilerde tekrar çalıştırıldı.</p>
+</header>
+<section id="compare"><h2>176 büyütme çıktısını karşılaştırın</h2>
+<p>Görsele tıklayarak dosyayı doğal boyutunda açın. Sürgü iki çıktıyı aynı konumda gösterir. Alt kesitlerin merkezini yatay ve dikey ayarlarla değiştirebilirsiniz.</p>
+<div class="flex"><label>Kaynak<select id="case"></select></label><label>Sol<select id="left"></select></label><label>Sağ<select id="right"></select></label><button id="swap">Yer değiştir</button></div>
+<div id="split"><img src="images/fantasy2-4-plk.png" id="b" alt="Sağ çıktı"><img src="images/fantasy2-4-swin.png" id="a" alt="Sol çıktı"><span id="line"></span></div>
+<div id="drag"><div class="sides"><span id="leftinfo"></span><span id="rightinfo"></span></div><input type="range" id="slide" aria-label="Karşılaştırma çizgisi" value="50"></div>
+<div class="pair"><label>Yatay konum<input type="range" id="cx" value="50"></label><label>Dikey konum<input type="range" id="cy" value="28"></label></div>
+<div class="pair"><canvas id="cropA" width="105" height="68"></canvas><canvas id="cropB" width="105" height="68"></canvas></div>
+<div class="flex"><button id="input">Küçük girdiyi aç</button><button id="ref">Referansı aç</button></div>
+<div id="stats"></div>
+<h3>Ortak 28 girdinin ortalaması</h3><div id="means"></div>
+<p>PSNR, RGB hata enerjisini dB cinsinden, SSIM parlaklık yapısını ölçer. İki sütunda da yüksek değer referansa daha yakındır. LPIPS SqueezeNet v0.1 için düşük değer daha yakın algısal özellikler demektir. Saydam alanlarda LPIPS koyu bir zeminde, diğer ölçümler ham kanallarda hesaplandı. Ton farkı yumuşatılmış görüntülerde ortalama mutlak RGB farkıdır. Renk doğruluğunun laboratuvar ölçümü değildir.</p>
+<details><summary>176 satırın tamamı ve yöntem</summary><p>Girdiler Lanczos ile küçültüldü. Piksel çizimleri için en yakın komşu kullanıldı. Fotoğraf, portre, anime, illüstrasyon ve dokuların her birinde iki koşul JPEG 58 ile bozuldu. Modeller %100 etkiyle çalıştı. Doğal ölçekten farklı hedeflerde sonuç yeniden örneklendi. En yakın komşunun sekiz ek denemesi genel ortalamaya girmez. Çift örnekler model sıralamalarını genellemek için yetersizdir.</p><div id="full"></div></details></section>
+<section id="ocr"><h2>Oyun arayüzünde yazı doğruluğu</h2><p>İki önceden bilinen metin, 4× çıktılardan Türkçe ve İngilizce Tesseract ile okundu. Harf ve rakamlar büyük harfe çevrildi. Noktalama ve boşluklar sayılmadı. CER, düzenleme uzaklığının beklenen karakter sayısına oranıdır. Sıfır, tam eşleşmeyi gösterir. İkinci kaynakta OCR motorunun kendisi de bir hata yapıyor.</p>
+<div class="pair"><figure><img src="images/ui1-4-lanczos.png" data-im="ui1-4-lanczos" alt="Görev paneli"><figcaption>Lanczos · CER %0</figcaption></figure><figure><img src="images/ui2-4-plk.png" data-im="ui2-4-plk" alt="Kristal sayacı"><figcaption>RealPLKSR · CER %0</figcaption></figure></div><div id="textscore"></div></section>
+<section id="mask"><h2>Saç, göz ve yüz seçimi</h2>
+<div class="flex"><label>Görsel<select id="person"><option value="character">Kızıl saçlı karakter</option><option value="knight">Zırhlı karakter</option><option value="grace">Grace Hopper</option></select></label><label>Yöntem<select id="method"></select></label></div>
+<div class="third"><figure><img src="images/character.png" id="personImg" alt="Seçim kaynağı"><figcaption>Kaynak</figcaption></figure><figure><img src="images/character-ai_bodyhair.png" id="matte" alt="Maske"><figcaption id="maskstats"></figcaption></figure><figure><canvas id="overlay"></canvas><figcaption>Turuncu alan seçimi gösterir</figcaption></figure></div>
+<div id="iou"></div>
+<p>IoU, tahminle elle çizilmiş yaklaşık sınırın kesişiminin birleşime oranıdır. Sınır F değeri 5 piksel toleransla hesaplandı. Sadece ilk karakterde, tek elle işaretleme kullanıldı. Örgülerin ucunda B2 daha iyi kapsama sağladı. Zırh ve iris için özel sınıf yok. SAM 2 noktaları görüntüye göre ayarlanmalıdır. Sabit test noktaları her yüzde aynı bölgeye düşmez.</p>
+<div class="third"><figure><img src="images/manual-hair.png" data-im="manual-hair" alt="El ile saç"><figcaption>Yaklaşık saç sınırı</figcaption></figure><figure><img src="images/character-hair.png" data-im="character-hair" alt="0.3 saç"><figcaption>0.3 · Konum + MODNet</figcaption></figure><figure><img src="images/character-ai_bodyhair.png" data-im="character-ai_bodyhair" alt="B2 saç"><figcaption>0.4 · SegFormer B2</figcaption></figure></div>
+<h3>Zırh, pelerin ve broş</h3>
+<p>Üç parça için ayrı pozitif ve negatif noktalar kullanıldı. SAM 2’nin güven haritasını doğrudan saydamlık olarak kullanmak, istenmeyen alanlarda renk sızıntısına yol açtı. Geçişi nesne sınırına daralttık. Pelerinin sol kenarında eksik seçim hâlâ görülebilir.</p>
+<div class="pair"><figure><img src="images/knight.png" data-im="knight" alt="Şövalye kaynak"><figcaption>Özgün illüstrasyon</figcaption></figure><figure><img src="images/knight-result.png" data-im="knight-result" alt="Düzenlenmiş şövalye"><figcaption>Soğuk zırh, mavi pelerin ve altın broş</figcaption></figure></div>
+<div class="third"><figure><img src="images/demo-mask-0.png" data-im="demo-mask-0" alt="Zırh"><figcaption>Zırh etkisi · %85</figcaption></figure><figure><img src="images/demo-mask-1.png" data-im="demo-mask-1" alt="Pelerin"><figcaption>Pelerin etkisi · %98</figcaption></figure><figure><img src="images/demo-mask-2.png" data-im="demo-mask-2" alt="Broş"><figcaption>Broş etkisi · %95</figcaption></figure></div>
+<p>ZIP içindeki <strong>PixForge-0.4-Zirh.pixpack</strong> dosyasını PixForge’da açın. Kayıtlı maskeler üzerinde ton ve renk katmanlarını değiştirebilirsiniz. Yeniden hesaplama için model gerekmez. Ham nokta koordinatları data/armor.json içindedir.</p>
+<h3>Katmanlar ve korunan pikseller</h3><p id="guard"></p>
+<div class="third"><figure><img src="images/coverage-0.png" data-im="coverage-0" alt="Saç etkisi"><figcaption>Saç · SwinIR-S + MoSR</figcaption></figure><figure><img src="images/coverage-1.png" data-im="coverage-1" alt="Kıyafet etkisi"><figcaption>Kıyafet · RealPLKSR + SwinIR-S</figcaption></figure><figure><img src="images/role-1.png" data-im="role-1" alt="İki katman"><figcaption>İki adımın tam sonucu</figcaption></figure></div>
+<figure><img src="images/layers.png" data-im="layers" alt="Katmanları gösteren PixForge"><figcaption>Qt arayüz testi · katman kilidi, görünürlük, düzenleme, maske dışa aktarma ve PixPack tekrarı</figcaption></figure></section>
+<section id="light"><h2>Öğrenilmiş ışık aktarımı</h2><p>PIXLRelight INT4 yerel CPU üzerinde 512 × 512 çözünürlükte çalıştı. Hedef ışık haritası matematiksel olarak hazırlanır. Ağın ürettiği aydınlık farkı kaynak çözünürlüğüne taşınır. Özellikle parlak kenarlarda hale oluşabilir. Fiziksel ışık ölçümü, Marigold ayrıştırması veya IC-Light kullanılmadı. Modelin lisansı ticari kullanıma izin vermiyor.</p>
+<div class="pair"><figure><img src="images/light-175.png" data-im="light-175" alt="Sol"><figcaption>175° · sıcak</figcaption></figure><figure><img src="images/light-5.png" data-im="light-5" alt="Sağ"><figcaption>5° · soğuk</figcaption></figure><figure><img src="images/character-ai_eyes.png" data-im="character-ai_eyes" alt="İki göz"><figcaption>Göz maskesi</figcaption></figure><figure><img src="images/light-315.png" data-im="light-315" alt="Gözler"><figcaption>315° · yalnız gözler. Dış alanda değişim 0</figcaption></figure></div><div id="lit"></div></section>
+<section id="gen"><h2>SDXL Lightning ile yerel üretim</h2>
+<p>Özel yerel ComfyUI oturumunda iki farklı seed aynı maske ve komutla denendi. Her ikisinde de maskenin sıfır olduğu pikseller RGBA düzeyinde korundu. Genişletmede özgün kare değişmedi. Alt kenardaki koyu bant ve sağ üstteki bulut geçişi hâlâ görülebiliyor.</p>
+<div class="pair"><figure><img src="images/gen-source.png" data-im="gen-source" alt="Kaynak"><figcaption>Kaynak</figcaption></figure><figure><img src="images/zone.png" data-im="zone" alt="Dolgu maskesi"><figcaption>Dolgu maskesi</figcaption></figure><figure><img src="images/gen-340.png" data-im="gen-340" alt="Maske içi · 340"><figcaption>Maske içi · 340</figcaption></figure><figure><img src="images/gen-928.png" data-im="gen-928" alt="Maske içi · 928"><figcaption>Maske içi · 928</figcaption></figure><figure><img src="images/previous-61.png" data-im="previous-61" alt="0.3 · Genişletme, seed 61"><figcaption>0.3 · Genişletme, seed 61</figcaption></figure><figure><img src="images/gen-61.png" data-im="gen-61" alt="0.4 · Genişletme, seed 61"><figcaption>0.4 · Genişletme, seed 61</figcaption></figure></div><div id="gens"></div>
+<p>İlk 10 genişletme pikseli içinde komşu satırlar arasındaki ortalama mutlak RGB farkının tepe değeri alt kenarda 1,391’den 1,332’ye düştü. Üst kenarda 1,804’ten 1,832’ye yükseldi. Bu ölçüm perspektif ve sahne uyumunu kapsamıyor. Yeni yöntemin her kenarı iyileştirdiği söylenemez.</p></section><section id="test"><h2>Donanım ve süreler</h2>
+<p>96 × 80 piksellik aynı JPEG karakter kesitinden 4× çıktı. İlk çağrı model yüklemeyi içerir. Sıcak çağrı aynı süreçteki ikinci çalıştırmadır. Süreler tek denemeden gelir. İşletim sistemi dosya önbelleği boşaltılmadı. Süreç belleği yaklaşık 80 ms aralıkla örneklendi.</p>
+<div id="perf"></div>
+<p>DirectML için ayrılmış GPU belleği Windows PDH ile izlendi. Spandrel ayrı süreçte çalıştığı için bu satırlarda PyTorch tepe tahsisi gösterilir. Bu iki ölçüm aynı şeyi kapsamaz. Ana süreç RAM’i Spandrel işçisini içermez. İlk geniş matris koşusunda PDH sayacı erişilemedi. O satırlardaki boş değerler sıfır sayılmadı.</p><p id="cuda"></p>
+<h3>Aynı tensörle çıkarım motoru karşılaştırması</h3>
+<p>Önişleme bir kez yapıldı. Aynı girdilerde doğrudan ağ çıkışı ve uygun dönüşümden sonraki RGB ölçüldü. GFPGAN yüzü hizalanmış 512 × 512 kesittir. DDColor aynı gri sahnenin renk tahminidir. Fark ağ çıkışında görüldüğü için sapma yalnızca son görüntü birleştirmesinden kaynaklanmıyor. Tek bir hatalı operatör saptanamadı.</p>
+<div id="providers"></div><p>Ham farklar farklı modellerin kendi tensör ölçeklerindedir. RGB farkı 0–255 aralığında hesaplanır. Profilde ilgili hızlandırıcıya atanmış düğüm bulunmadığında sonuç hata olarak işaretlendi. İlk süre oturum hazırlığını içerir. Ana uygulama DirectML ve CPU kullanır. LaMa, isteğe bağlı ayrı bir süreçte CUDA ile çalışabilir.</p>
+<h3>LaMa ile nesne silme</h3>
+<p>Üstteki tablo yalnızca model çağrısını ölçer. Aşağıdaki süreler kırpma, maskeli dolgu, süreçler arasında aktarım ve sonucu görsele yerleştirmeyi de içerir. İlk CUDA çağrısında ayrı Python ortamı yüklenir. İkinci çağrı aynı süreci kullanır. Son denemede çalıştırıcı yolu bilinçli olarak geçersiz kılındı ve uygulamanın CPU’ya dönüşü kontrol edildi.</p>
+<div id="fill"></div>
+<div class="pair"><figure><img src="images/fill-cpu.png" data-im="fill-cpu" alt="CPU dolgu"><figcaption>LaMa · CPU</figcaption></figure><figure><img src="images/fill-warm.png" data-im="fill-warm" alt="CUDA dolgu"><figcaption>LaMa · CUDA</figcaption></figure></div>
+<p>Bu bilgisayarda kaynak klasöründeki LaMa-CUDA.cmd, ayrı kurulan ONNX Runtime GPU 1.32.0 ortamını kullanır. Taşınabilir uygulamada özel işçi için PIXFORGE_CUDA_PYTHON ayarını Oku.txt dosyasındaki gibi tanımlayın. Bu ortam Windows ZIP’ine dahil edilmedi.</p>
+<h3>GPU’da renk sapması</h3>
+<p>GFPGAN ve DDColor için aynı girdi tensörünü CPU, DirectML ve CUDA ile çalıştırdık. İki GPU yolunda da renkler referanstan saptı. Sorun RGB dönüşümünden önceki değerlerde de var. Yalnızca sağlayıcıyı değiştirerek giderilemedi. Quantize NAFNet Deblur grafiğinin DequantizeLinear işlemi CUDA’da çalışmadı. SPAN ve LaMa testlerinde aynı hata görülmedi.</p>
+<div class="pair"><figure><img src="images/ep-face-cpu.png" data-im="ep-face-cpu" alt="GFPGAN CPU"><figcaption>GFPGAN · CPU</figcaption></figure><figure><img src="images/ep-face-dml.png" data-im="ep-face-dml" alt="GFPGAN DirectML"><figcaption>GFPGAN · DirectML, reddedilen sonuç</figcaption></figure><figure><img src="images/ep-color-cpu.png" data-im="ep-color-cpu" alt="DDColor CPU"><figcaption>DDColor · CPU</figcaption></figure><figure><img src="images/ep-color-dml.png" data-im="ep-color-dml" alt="DDColor DirectML"><figcaption>DDColor · DirectML, reddedilen sonuç</figcaption></figure></div>
+<h3>Dayanıklılık ve bütünlük</h3>
+<ul><li>38 motor, dosya ve proje testi geçti. 16 bit PNG’de ayrı orantılı boyutlandırma ve ICC aktarımı, normal düzenlemede 8 bit RGBA kullanılır. Tüm filtrelerde 16 bit desteği yok.</li>
+<li>SPAN 2× ile 3840 × 2160 için 1,885 s, 7680 × 4320 için 3,744 s. İki çıktıda alfa eşleşti. Arşivde bu iki koşunun 384 piksel merkez kesitleri, kaynakları ve aynı merkez kesitlerini üreten tam boy tekrar çıktıları bulunur. 92,16 MP denemesi yalnızca PNG okuma ve yazmadır.</li>
+<li>100 tekrarda son GPU bellek örneği 178,5 MiB, model bırakıldıktan sonra 48,4 MiB. 250 Qt önizlemesinde 345–357 MiB RAM gözlendi. Boşta 42,55 s sonra oturum bırakıldı. Bu test çok saatli sızıntı kabulü sağlamaz.</li>
+<li>İzole Qt offscreen testlerinde 23 araç, iki dilde 244 alan, yerel ComfyUI, katman düzenleme, PixPack ve eşzamanlı büyütme denendi. Test masaüstü etkinleşmedi. Bazı koşularda diğer süreçler odağı değiştirdi. Tam çeviri ve tüm parametre birleşimleri insan tarafından denetlenmedi.</li>
+<li>Windows x64 paketinin öz sınaması bu bilgisayarda yapıldı. Başka bir Windows kurulumu, imzalama ve bağımsız kurulum sihirbazı test kapsamı dışındadır.</li></ul>
+<div class="flex"><button id="open4k">3840 × 2160 aç</button><button id="open8k">7680 × 4320 aç</button></div>
+<figure><img src="images/compare.png" data-im="compare" alt="Dört yönlü karşılaştırma"><figcaption>F8 ile karşılaştırma · Görünüm merkezinden alınan aynı kesitte eşzamanlı büyütme ve kaydırma</figcaption></figure>
+<h3>Model seçiminin sınırları</h3>
+<p>Öneriler kurallara, kurulu ağırlıklara ve sınırlı örneklemin sonuçlarına dayanır. Modelle üretilmiş içerik metadata olmadan güvenilir şekilde tanınamaz. Yüz maskesindeki piksel kontrolü biyometrik kimlik testi değildir. LPIPS ve SSIM yazı doğruluğunu ölçmez. Tüm modeller için OCR veya yüz kimliği puanı yoktur.</p>
+<ul>
+<li><a href="https://github.com/facebookresearch/sam2">SAM 2</a> Tiny, iki yerel ONNX bileşeniyle kutu ve nokta kabul ediyor. <a href="https://github.com/facebookresearch/sam3">SAM 3</a> metin desteği ve farklı lisans koşullarıyla ayrı bir aday. SlimSAM ve SAM 3 ile karşılaştırmalı çıkarım yapılmadı. Serbest metinle nesne seçimi yok.</li>
+<li><a href="https://huggingface.co/jonathandinu/face-parsing">Yüz ayrımı</a> araştırma amaçlı tutuldu. <a href="https://huggingface.co/Xenova/segformer_b2_clothes">Kıyafet ve tam boy saç modeli</a> için ticari kullanım izni doğrulanmadı. Saç teli ve cam matting doğruluğu garanti edilemez.</li>
+<li>Yeni büyütücüler <a href="https://openmodeldb.info/models/4x-NomosWebPhoto-RealPLKSR">RealPLKSR</a>, <a href="https://openmodeldb.info/models/4x-Nomos2-hq-mosr">MoSR</a> ve <a href="https://openmodeldb.info/models/4x-Nomos2-hq-dat2">DAT2</a> ile sınırlandı. <a href="https://huggingface.co/kortique/photoview-ai-models">Dönüşüm kaynağı</a> UltraSharp ve Remacri’yi ticari olmayan grupta listeliyor. Philip Hofmann’ın (Phhofm / helaman) Nomos modelleri CC BY 4.0 lisanslıdır. ONNX dönüşümü kortique tarafından yapıldı. <a href="https://github.com/XPixelGroup/HAT">HAT</a>, <a href="https://github.com/Francis0625/Omni-SR">OmniSR</a>, <a href="https://openmodeldb.info/models/4x-NMKD-Siax-CX">NMKD Siax</a> ve bu iki modelde eşdeğer koşu yok. Model ailesi adına göre üstünlük iddiası yok.</li>
+<li><a href="https://huggingface.co/Reza2kn/PIXLRelight-ONNX">PIXLRelight</a> CC BY-NC 4.0. <a href="https://github.com/lllyasviel/IC-Light">IC-Light</a> ayrı difüzyon ağırlıkları gerektiriyor. Mevcut SDXL akışını değiştirmeden CPU üzerinde çalışabilen renderer kullanıldı. Yeni bir üretken temel model eklenmedi.</li>
+<li>GFPGAN ve DDColor’ın GPU renk sapması çözülemedi. Bu iki araç CPU kullanır. LaMa için CUDA isteğe bağlıdır. NAFNet Deblur ile BiRefNet için yeni bir hız veya bellek kazanımı doğrulanmadı. Tahmini derinlik ve PBR fiziksel ölçüm değildir.</li></ul>
+</section>
+<section id="all"><h2>Örnek ve ölçüm arşivi</h2>
+<p>HTML içindeki tüm örnekler çevrimdışı açılır. ZIP ayrıca PNG’leri, JSON dosyalarını, CSV’yi ve test kayıtlarını ayrı sunar. Kaynak bağlantıları isteğe bağlıdır. Modeller ve çalıştırma ortamı rapora dahil değildir.</p>
+<div class="flex"><label>Görseller<select id="galleryType"><option value="base">Kaynak ve araç örnekleri</option><option value="masks">Tüm maske örnekleri</option><option value="sr">Büyütme denemeleri</option><option value="all">Tüm görseller</option></select></label><a class="save" download="PixForge-0.4.json" id="json">Ölçümleri indir</a></div>
+<p id="count"></p><div id="gallery" class="third"></div><button id="more">Daha fazla göster</button>
+<h3>Kaynaklar</h3><p>Fotoğraf örnekleri <a href="https://scikit-image.org/docs/stable/api/skimage.data.html">scikit-image</a> ve <a href="https://github.com/matplotlib/matplotlib/blob/v3.10.1/lib/matplotlib/mpl-data/sample_data/grace_hopper.jpg">Matplotlib Grace Hopper</a> örneklerinden gelir. Üretilmiş görseller PixForge’un yerel denemeleridir. Grafikler ve arayüz öğeleri test amacıyla hazırlanmıştır. Örneklerin ticari yeniden kullanım hakları ayrıca değerlendirilmelidir.</p></section>
+<footer>PixForge 0.4 · Tüm rapor verileri bu dosyada saklanır.</footer></main>
+<dialog id="detail"><button id="close">Kapat</button><a class="save" id="download">PNG indir</a><div><img src="images/character.png" id="large" alt="Doğal boyut"></div></dialog>
+<script id="dataset" type="application/json">{{DATA}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('dataset').textContent),pics=data.images;
+const {scores:s,perf,contours,character,segmentation,lighting,gen}=data.results;
+const fmt=(x,n=3)=>x==null?'—':x.toLocaleString('tr-TR',{maximumFractionDigits:n});
+const url=k=>'data:image/png;base64,'+pics[k];
+function set(el,k){if(!pics[k])throw Error(k);el.dataset.key=k;el.src=url(k)}
+function openImage(k){set($('large'),k);$('download').href=url(k);$('download').download=k+'.png';$('detail').showModal()}
+document.addEventListener('click',e=>{if(e.target.id==='large'||e.target.id==='close')$('detail').close();else if(e.target.dataset.key)openImage(e.target.dataset.key)});
+document.querySelectorAll('[data-im]').forEach(el=>set(el,el.dataset.im));
+function table(id,headers,rows){
+ const sc=document.createElement('div'),t=document.createElement('table');sc.className='scroll';
+ [headers,...rows].forEach((values,i)=>{const row=t.insertRow();for(const v of values){let cell=document.createElement(i?'td':'th');cell.textContent=v;row.append(cell)}});
+ sc.append(t);$(id).replaceChildren(sc)
+}
+const names={lanczos:'Lanczos',pixel:'En yakın',swin:'SwinIR-S',span:'SPAN',plk:'RealPLKSR',mosr:'MoSR',dat:'DAT2',spandrel32:'Spandrel FP32',spandrel16:'Spandrel FP16',spanCPU:'SPAN CPU',plkCPU:'RealPLKSR CPU'};
+const types={portrait:'Portre',photo:'Fotoğraf',fantasy:'Fantastik',texture:'Doku',ui:'Oyun UI',pixel:'Piksel',anime:'Anime'};
+const ref=k=>k.slice(0,-1)+'-ref',fn=x=>x.key+'-'+x.model;
+const columns=['Model','PSNR ↑','SSIM ↑','LPIPS ↓','Ton Δ','Alfa Δ','Süre (s)'];
+const row=x=>[names[x.model],x.psnr==null?'∞':fmt(x.psnr),fmt(x.ssim,4),fmt(x.lpips,5),fmt(x.tone),fmt(x.alpha),fmt(x.sec,4)];
+const keys=[...new Set(s.map(x=>x.key))];
+for(let k of keys){let v=s.find(x=>x.key===k);$('case').add(new Option(types[v.group]+' '+k.at(-3)+' · '+v.scale+'× · '+v.distortion,k))}
+function updateOptions(){
+ let subset=s.filter(x=>x.key===$('case').value);
+ for(let id of ['left','right']){let el=$(id),last=el.value;el.replaceChildren();for(let v of subset)el.add(new Option(names[v.model],v.model));el.add(new Option('Referans','ref'));el.value=[...el.options].some(x=>x.value===last)?last:id==='left'?'swin':'plk'}
+ table('stats',columns,subset.map(row));render()
+}
+function crop(img,dst){if(!img.naturalWidth)return;let c=dst.getContext('2d');c.clearRect(0,0,dst.width,dst.height);let w=Math.min(dst.width,img.naturalWidth),h=Math.min(dst.height,img.naturalHeight);c.imageSmoothingEnabled=false;c.drawImage(img,Math.round((img.naturalWidth-w)*$('cx').value/100),Math.round((img.naturalHeight-h)*$('cy').value/100),w,h,0,0,dst.width,dst.height)}
+function render(){
+ let k=$('case').value;
+ for(let [id,target,canvas] of [['left','a','cropA'],['right','b','cropB']]){
+ let v=$(id).value;$(target).onload=()=>crop($(target),$(canvas));set($(target),v==='ref'?ref(k):k+'-'+v);
+ $(id+'info').textContent=names[v]||'Referans'
+ }}
+$('slide').oninput=()=>{$('a').style.clipPath='inset(0 '+(100-$('slide').value)+'% 0 0)';$('line').style.left=$('slide').value+'%'};
+$('swap').onclick=()=>{let a=$('left').value;$('left').value=$('right').value;$('right').value=a;render()};
+$('cx').oninput=$('cy').oninput=()=>{crop($('a'),$('cropA'));crop($('b'),$('cropB'))};
+$('case').onchange=updateOptions;$('left').onchange=$('right').onchange=render;$('case').value='fantasy2-4';updateOptions();
+$('input').onclick=()=>openImage($('case').value);$('ref').onclick=()=>openImage(ref($('case').value));
+table('full',['Vaka',...columns],s.map(x=>[x.key,...row(x)]));
+table('means',['Yöntem','SSIM ↑','LPIPS ↓','Ton Δ ↓'],['lanczos','span','swin','plk','dat','mosr'].map(k=>{const pairs=s.filter(v=>v.model===k);return [names[k],...['ssim','lpips','tone'].map(m=>fmt(pairs.reduce((n,v)=>n+v[m],0)/pairs.length,4))]}));
+const labels={ai_face:'Yüz',ai_skin:'Cilt',ai_eyes:'Gözler',ai_jewels:'Takı',ai_clothes:'Kıyafet',ai_back:'Arka plan',ai_hair:'Saç · B5',ai_bodyhair:'Saç · B2',sam2:'SAM 2 · Nokta',box:'SAM 2 · Kutu',hair:'0.3 · Saç',clothes:'0.3 · Gövde'};
+for(let [k,title] of Object.entries(labels))$('method').add(new Option(title,k));$('method').value='ai_bodyhair';
+function masks(){
+ let p=$('person').value,k=$('method').value,record=segmentation.find(x=>x.image===p&&x.key===k);
+ let c=$('overlay'),ctx=c.getContext('2d'),img=$('personImg'),mask=$('matte');
+ function composite(){if(!img.complete||!mask.complete||!img.naturalWidth||!mask.naturalWidth)return;c.width=img.naturalWidth;c.height=img.naturalHeight;ctx.drawImage(mask,0,0);let a=ctx.getImageData(0,0,c.width,c.height);ctx.drawImage(img,0,0);let b=ctx.getImageData(0,0,c.width,c.height);for(let i=0;i<a.data.length;i+=4){let f=a.data[i]/380;for(let j=0;j<3;j++)b.data[i+j]=b.data[i+j]*(1-f)+[255,115,54][j]*f}ctx.putImageData(b,0,0)}
+ img.onload=mask.onload=composite;set(img,p);set(mask,p+'-'+k);$('maskstats').textContent=labels[k]+' · '+fmt(record.px)+' px · '+fmt(record.sec)+' s'
+}
+$('person').onchange=$('method').onchange=masks;masks();
+table('iou',['Seçim','IoU','Sınır F · 5 px'],contours.map(x=>[labels[x.method],fmt(x.iou,4),fmt(x.boundaryF5,4)]));
+$('guard').textContent=character.layers.map((x,i)=>(i?'Kıyafet':'Saç')+' katmanında '+fmt(x.changed)+' piksel değişti.').join(' ')+' Yüzde '+fmt(character.face_n)+' ve gözlerde '+fmt(character.eyes_n)+' piksel denetlendi. En büyük fark '+character.face+' / 255.';
+table('lit',['Açı','Süre (s)','RAM (MiB)','Maske dışı maksimum'],lighting.map(x=>[x.angle+'°',fmt(x.seconds),x.ram,fmt(x.outside)]));
+table('gens',['Seed','Alan','Çözünürlük','Süre (s)','GPU (MiB)','Dış fark'],Object.values(gen).map(v=>[v.seed,v.zone==='file'?'Dolgu':'Genişletme',v.size.join(' × '),fmt(v.seconds),fmt(v.vram),v.outside_max]));
+table('perf',['Motor','İlk (s)','Sıcak (s)','RAM (MiB)','GPU (MiB)','Tekrar Δ','CPU/FP32 Δ'],perf.map(x=>[names[x.key],fmt(x.cold.seconds),fmt(x.warm.seconds),Math.max(x.cold.ram,x.warm.ram),x.key.endsWith('CPU')?'—':fmt(x.warm.allocated??x.warm.vram),fmt(x.max_repeat_delta),fmt(x.max_delta)]));
+$('cuda').textContent=data.note;
+table('fill',['Deneme','Motor','Süre (s)','CPU’ya göre maks. fark','Dışarıda değişen piksel'],data.results.fill.map(v=>[({cpu:'Referans',cold:'İlk',warm:'Sıcak',recovery:'CPU’ya dönüş'})[v.run],v.backend,fmt(v.seconds,4),v.maximum,v.outside]));
+$('open4k').onclick=()=>openImage('stress-output-3840');$('open8k').onclick=()=>openImage('stress-output-7680');
+table('textscore',['Örnek','Beklenen','Okunan','CER (%)'],data.results.validation.ocr.map(x=>[x.image,x.expected,x.text,fmt(100*x.cer,2)]));
+let epRows=[];
+for(const [k,engines] of Object.entries(data.results.providers)){
+for(const [engine,v] of Object.entries(engines)){
+epRows.push([({face:'GFPGAN',color:'DDColor',span:'SPAN',deblur:'NAFNet',lama:'LaMa'})[k],engine.toUpperCase(),v.version||'—',v.error?'Çalışmadı':fmt(v.seconds[0],4),fmt(v.seconds?.[1],4),fmt(v.mean_abs,6),fmt(v.rgb_mean,4),fmt(v.rgb_max)])
+}}
+table('providers',['Model','Motor','ORT','İlk (s)','Sıcak (s)','Ham ort. Δ','RGB ort. Δ','RGB maks. Δ'],epRows);
+let gallery=[],offset=0;
+function more(){for(const k of gallery.slice(offset,offset+12)){let fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');img.loading='lazy';img.alt=k;set(img,k);cap.textContent=k+'.png';fig.append(img,cap);$('gallery').append(fig)}offset+=12;$('more').hidden=offset>=gallery.length}
+function galleryList(){let chosen=$('galleryType').value;gallery=Object.keys(pics).filter(k=>chosen==='all'||chosen===(s.some(x=>fn(x)===k||x.key===k||ref(x.key)===k)?'sr':segmentation.some(x=>x.image+'-'+x.key===k)?'masks':'base'));offset=0;$('gallery').replaceChildren();$('count').textContent=gallery.length+' / '+Object.keys(pics).length+' PNG';more()}
+$('galleryType').onchange=galleryList;$('more').onclick=more;galleryList();$('json').href=URL.createObjectURL(new Blob([JSON.stringify(data.results,null,2)],{type:'application/json'}));
+</script></body></html>

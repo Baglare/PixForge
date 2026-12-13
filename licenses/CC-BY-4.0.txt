@@ -1,0 +1,14 @@
+CC BY 4.0 — Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+2x-NomosUni-span-multijpg · Helaman (Philip Hofmann)
+https://openmodeldb.info/models/2x-NomosUni-span-multijpg
+ONNX · kortique · https://huggingface.co/kortique/photoview-ai-models
+
+1x-DeJPG-SRFormer-light · Helaman
+https://openmodeldb.info/models/1x-DeJPG-SRFormer-light
+ONNX · notaneimu · https://huggingface.co/notaneimu/onnx-image-models
+
+PixForge mevcut ONNX dönüşümlerini SHA-256 doğrulamasıyla indirir. Ağırlıkları değiştirmez.
+PixForge downloads the referenced ONNX conversions and verifies their SHA-256 digests. No further weight modifications.
