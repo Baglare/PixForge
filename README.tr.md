@@ -26,17 +26,17 @@ Görseller, yayın için hazırlanan sentetik örneği ve RC2’nin gerçek CPU 
 
 ## İndirme ve kurulum
 
-**Genel kullanım için önerilen Windows paketi Standard’dır.** Herkese açık RC2 yayınında kaynak arşivleri ve iki çevrimdışı model paketi bulunur. Mevcut MSI ve taşınabilir ZIP dosyaları, gömülü çalışma ortamının yeniden dağıtım uygunluğu doğrulanana kadar bekliyor. RC2’yi kaynak koddan çalıştırıp Standard model paketini bugün içe aktarabilirsin.
+**Genel kullanım için önerilen Windows paketi Standard’dır.** MSI ile kurabilir veya taşınabilir ZIP’i yazılabilir bir klasöre açıp `PixForge.exe` dosyasını çalıştırabilirsin. Paketler imzasızdır. SHA-256 değerini indirme sonrasında doğrula.
 
 | Windows x64 paketi | Dağıtıma dahil özellikler | MSI / taşınabilir ZIP |
 | --- | --- | --- |
-| Lite | Temel düzenleme, sonradan model indirme | 168 / 197 MiB |
-| **Standard (önerilen)** | Lite, SPAN 2×, yüz tespiti, arka plan maskesi, JPEG onarımı ve göreli derinlik | 265 / 294 MiB |
-| Offline | Standard, dört ek büyütücü, NAFNet REDS bulanıklık onarımı ve MODNet portre maskesi | 509 / 538 MiB |
+| Lite | Temel düzenleme, sonradan model indirme | [MSI · 113 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Lite-Windows-x64.msi) / [Taşınabilir ZIP · 133 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Lite-Portable-x64.zip) |
+| **Standard (önerilen)** | Lite, SPAN 2×, yüz tespiti, arka plan maskesi, JPEG onarımı ve göreli derinlik | [MSI · 210 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Standard-Windows-x64.msi) / [Taşınabilir ZIP · 230 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Standard-Portable-x64.zip) |
+| Offline | Standard, dört ek büyütücü, NAFNet REDS bulanıklık onarımı ve MODNet portre maskesi | [MSI · 454 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Offline-Windows-x64.msi) / [Taşınabilir ZIP · 474 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Offline-Portable-x64.zip) |
 
 [Standard model paketi](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Standard.pixmodels) · [Offline model paketi](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Offline.pixmodels) · [SHA-256 sağlama toplamları](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/SHA256SUMS.txt)
 
-Model paketi içe aktarmak için **Modeller → Paketler ve bileşenler** bölümünü aç. Elinde mevcut Windows paketi varsa [kullanıcı rehberi](release/Kullanici-Rehberi-TR.md) kurulum ve taşınabilir kullanım adımlarını içerir. Bu Windows paketleri imzasızdır.
+Model paketi içe aktarmak için **Modeller → Paketler ve bileşenler** bölümünü aç. [Kullanıcı rehberi](release/Kullanici-Rehberi-TR.md) kurulum ve taşınabilir kullanım adımlarını içerir. [Windows lisans raporu](release/Lisans-Uyumlulugu-Raporu.md) · [Karşılık gelen LGPL kaynakları](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Windows-Corresponding-Source.zip)
 
 ## Sistem, CPU ve GPU
 

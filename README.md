@@ -26,17 +26,17 @@ The comparison uses a synthetic sample made for this release and real RC2 CPU in
 
 ## Download and install
 
-**Standard is the recommended Windows edition for most users.** The public RC2 release provides source archives and both offline model packs. The existing MSI and portable ZIP files are pending redistribution clearance for the bundled runtime. You can run RC2 from source and import the Standard model pack now.
+**Standard is the recommended Windows edition for most users.** Run the MSI to install, or extract the portable ZIP to a writable folder and open `PixForge.exe`. The packages are unsigned. Verify the SHA-256 checksum after downloading.
 
 | Windows x64 edition | Included when distributed | MSI / portable ZIP |
 | --- | --- | --- |
-| Lite | Core editing; download models as needed | 168 / 197 MiB |
-| **Standard (recommended)** | Lite plus SPAN 2×, face detection, background masking, JPEG restoration and relative depth | 265 / 294 MiB |
-| Offline | Standard plus four upscalers, NAFNet REDS deblurring and MODNet portrait matting | 509 / 538 MiB |
+| Lite | Core editing; download models as needed | [MSI · 113 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Lite-Windows-x64.msi) / [Portable ZIP · 133 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Lite-Portable-x64.zip) |
+| **Standard (recommended)** | Lite plus SPAN 2×, face detection, background masking, JPEG restoration and relative depth | [MSI · 210 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Standard-Windows-x64.msi) / [Portable ZIP · 230 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Standard-Portable-x64.zip) |
+| Offline | Standard plus four upscalers, NAFNet REDS deblurring and MODNet portrait matting | [MSI · 454 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Offline-Windows-x64.msi) / [Portable ZIP · 474 MiB](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Offline-Portable-x64.zip) |
 
 [Standard model pack](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Standard.pixmodels) · [Offline model pack](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Offline.pixmodels) · [SHA-256 checksums](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/SHA256SUMS.txt)
 
-Open **Models → Packs and components** to import a model pack. The [user guide](release/User-Guide-EN.md) covers MSI installation and portable use for people with existing copies. Those Windows packages are unsigned.
+Open **Models → Packs and components** to import a model pack. The [user guide](release/User-Guide-EN.md) covers MSI installation and portable use. [Windows licensing report (Türkçe)](release/Lisans-Uyumlulugu-Raporu.md) · [Corresponding LGPL sources](https://github.com/Baglare/PixForge/releases/download/v1.0.0-rc.2/PixForge-1.0-RC2-Windows-Corresponding-Source.zip)
 
 ## System requirements and processing
 
